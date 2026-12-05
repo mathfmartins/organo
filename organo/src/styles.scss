@@ -4,3 +4,14 @@ html {
   margin: 0;
   padding: 0;
 }
+
+:root {
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-prata: "Prata", serif;
+
+  --color-primary: #6278f7;
+  --color-secondary: #2e2e2e;
+
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
