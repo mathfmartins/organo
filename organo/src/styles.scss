@@ -7,11 +7,24 @@ html {
 
 :root {
   --font-montserrat: "Montserrat", sans-serif;
-  --font-prata: "Prata", serif;
+  --font-silver: "Silver", serif;
 
   --color-primary: #6278f7;
   --color-secondary: #2e2e2e;
 
   --font-weight-normal: 400;
   --font-weight-bold: 700;
+}
+
+.text-title {
+  font-family: var(--font-silver);
+  font-size: 40px;
+  font-weight: var(--font-weight-normal);
+  line-height: 72px;
+  text-align: center;
+  color: var(--color-primary);
+}
+.emphasis-line {
+  display: block;
+  margin: 0 auto;
 }
