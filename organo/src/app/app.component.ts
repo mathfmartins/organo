@@ -6,12 +6,7 @@ import { GenreComponent } from './components/genre/genre.component';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    HeaderComponent,
-    FooterComponent,
-    ListBooksComponent,
-    GenreComponent,
-  ],
+  imports: [HeaderComponent, FooterComponent, ListBooksComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
