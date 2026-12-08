@@ -37,4 +37,16 @@ export const books: Book[] = [
       'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1435068351i/517047.jpg',
     isFavorite: false,
   },
+  {
+    title: 'Não Me Faça Pensar',
+    author: 'Steve Krug',
+    genre: {
+      id: 'ux-design',
+      value: 'UX e Design',
+      books: [],
+    },
+    image:
+      'https://m.media-amazon.com/images/I/41kB7A6tSHL._SY445_SX342_ML2_.jpg',
+    isFavorite: true,
+  },
 ];

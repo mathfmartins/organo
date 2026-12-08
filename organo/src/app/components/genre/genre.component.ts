@@ -10,5 +10,5 @@ import { BookComponent } from '../livro/book.component';
   styleUrl: './genre.component.scss',
 })
 export class GenreComponent {
-  book: Book = books[0];
+  book: Book = books[books.length - 1];
 }
