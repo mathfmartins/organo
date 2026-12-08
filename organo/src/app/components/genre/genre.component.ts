@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { books } from '../livro/mock-books';
-import { Book } from '../livro/book';
+import { Book, LiteraryGenre } from '../livro/book';
 import { BookComponent } from '../livro/book.component';
 
 @Component({
@@ -10,5 +10,5 @@ import { BookComponent } from '../livro/book.component';
   styleUrl: './genre.component.scss',
 })
 export class GenreComponent {
-  book: Book = books[books.length - 1];
+  genre = input.required<LiteraryGenre>();
 }
