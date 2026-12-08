@@ -34,7 +34,7 @@ export const books: Book[] = [
       books: [],
     },
     image:
-      'https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1435068351i/517047.jpg',
+      'https://images.tcdn.com.br/img/img_prod/1271663/dom_casmurro_edicao_de_luxo_almofadada_89_1_038fb70c564eb50f71ea49f6027e827a.jpg',
     isFavorite: false,
   },
   {

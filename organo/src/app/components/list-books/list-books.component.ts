@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { Book, LiteraryGenre } from '../livro/book';
 import { books } from '../livro/mock-books';
+import { GenreComponent } from '../genre/genre.component';
 
 @Component({
   selector: 'app-list-books',
-  imports: [],
+  imports: [GenreComponent],
   templateUrl: './list-books.component.html',
   styleUrl: './list-books.component.scss',
 })
 export class ListBooksComponent implements OnInit {
-  genres: LiteraryGenre[] = [];
+  public genres: LiteraryGenre[] = [];
   booksByGenre: Map<string, Book[]> = new Map();
 
   ngOnInit(): void {
