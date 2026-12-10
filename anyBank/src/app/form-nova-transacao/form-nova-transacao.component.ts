@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TipoTransacao, Transacao } from '../modelos/transacao';
 
 @Component({
   selector: 'app-form-nova-transacao',
@@ -10,8 +11,13 @@ import { FormsModule } from '@angular/forms';
 export class FormNovaTransacaoComponent {
   valor = '';
   tipo = '';
+
+  transacaoCriada = output<Transacao>();
   confirmarTransacao(): void {
-    console.log(this.valor);
-    console.log(this.tipo);
+    const transacao = new Transacao(
+      this.tipo as TipoTransacao,
+      Number(this.valor),
+    );
+    this.transacaoCriada.emit(transacao);
   }
 }
