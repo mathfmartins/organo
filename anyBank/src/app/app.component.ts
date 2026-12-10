@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { BannerComponent } from './banner/banner.component';
 import { FormNovaTransacaoComponent } from './form-nova-transacao/form-nova-transacao.component';
-import { Transacao } from './modelos/transacao';
+import { TipoTransacao, Transacao } from './modelos/transacao';
 
 @Component({
   selector: 'app-root',
@@ -14,8 +14,15 @@ export class AppComponent {
 
   saldo = computed(() => {
     return this.transacoes().reduce((acc, curr) => {
-      acc += curr.valor;
-      return acc;
+      switch (curr.tipo) {
+        case TipoTransacao.DEPOSITO:
+          return acc + curr.valor;
+        case TipoTransacao.SAQUE:
+          return acc - curr.valor;
+
+        default:
+          throw new Error('Tipo de transação não indentificado.');
+      }
     }, 0);
   });
 
