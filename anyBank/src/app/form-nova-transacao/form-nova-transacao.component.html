@@ -1,11 +1,12 @@
 <main class="form-wrapper">
-  <form class="form">
+  <form class="form" (ngSubmit)="confirmarTransacao()" ngNativeValidate>
     <h2 class="titulo">Nova transação</h2>
     <div class="campos">
       <label class="campo-grupo">
         Transação
         <div class="select-wrapper">
           <select
+            [(ngModel)]="tipo"
             name="tipo-transacao"
             class="campo select-tipo-transacao"
             required
@@ -22,6 +23,7 @@
         Valor
         <div class="input-wrapper">
           <input
+            [(ngModel)]="valor"
             placeholder="00,00"
             required
             min="0.01"
