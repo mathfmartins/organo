@@ -3,6 +3,14 @@ import { BannerComponent } from './banner/banner.component';
 import { FormNovaTransacaoComponent } from './form-nova-transacao/form-nova-transacao.component';
 import { TipoTransacao, Transacao } from './modelos/transacao';
 
+const operacoesTransacao: Record<
+  TipoTransacao,
+  (saldo: number, valor: number) => number
+> = {
+  [TipoTransacao.DEPOSITO]: (saldo, valor) => saldo + valor,
+  [TipoTransacao.SAQUE]: (saldo, valor) => saldo - valor,
+};
+
 @Component({
   selector: 'app-root',
   imports: [BannerComponent, FormNovaTransacaoComponent],
@@ -13,17 +21,11 @@ export class AppComponent {
   transacoes = signal<Transacao[]>([]);
 
   saldo = computed(() => {
-    return this.transacoes().reduce((acc, curr) => {
-      switch (curr.tipo) {
-        case TipoTransacao.DEPOSITO:
-          return acc + curr.valor;
-        case TipoTransacao.SAQUE:
-          return acc - curr.valor;
-
-        default:
-          throw new Error('Tipo de transação não indentificado.');
-      }
-    }, 0);
+    return this.transacoes().reduce(
+      (saldo, transacao) =>
+        operacoesTransacao[transacao.tipo](saldo, transacao.valor),
+      0,
+    );
   });
 
   processaTransacao(transacao: Transacao) {
