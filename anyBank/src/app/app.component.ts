@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { BannerComponent } from './banner/banner.component';
 import { FormNovaTransacaoComponent } from './form-nova-transacao/form-nova-transacao.component';
 import { Transacao } from './modelos/transacao';
@@ -11,6 +11,13 @@ import { Transacao } from './modelos/transacao';
 })
 export class AppComponent {
   transacoes = signal<Transacao[]>([]);
+
+  saldo = computed(() => {
+    return this.transacoes().reduce((acc, curr) => {
+      acc += curr.valor;
+      return acc;
+    }, 0);
+  });
 
   processaTransacao(transacao: Transacao) {
     this.transacoes.update((listaAtual) => [transacao, ...listaAtual]);
