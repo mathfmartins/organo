@@ -14,8 +14,9 @@
             <option value="" selected disabled>
               Selecione o tipo de transação
             </option>
-            <option value="deposito">Deposito</option>
-            <option value="saque">Saque</option>
+            @for (tipo of tipoTransacao | keyvalue; track tipo.key) {
+              <option [value]="tipo.value">{{ tipo.value | titlecase }}</option>
+            }
           </select>
         </div>
       </label>
