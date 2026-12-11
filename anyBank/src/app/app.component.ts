@@ -10,7 +10,7 @@ const operacoesTransacao: Record<
 > = {
   [TipoTransacao.DEPOSITO]: (saldo, valor) => saldo + valor,
   [TipoTransacao.SAQUE]: (saldo, valor) => {
-    if (saldo > valor) return saldo - valor;
+    if (saldo >= valor) return saldo - valor;
     else {
       alert('Saldo insuficiente para essa operação.');
       throw new InsufficientFundsError();
@@ -28,7 +28,7 @@ export class AppComponent {
   transacoes = signal<Transacao[]>([]);
 
   saldo = computed(() => {
-    return this.transacoes().reduce(
+    return this.transacoes().reduceRight(
       (saldo, transacao) =>
         operacoesTransacao[transacao.tipo](saldo, transacao.valor),
       0,
