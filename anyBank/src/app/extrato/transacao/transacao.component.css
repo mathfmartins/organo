@@ -14,3 +14,11 @@
   font-size: 0.8125rem;
   font-weight: 400;
 }
+
+.saque {
+  color: red;
+}
+
+.deposito {
+  color: rgb(72, 187, 72);
+}
