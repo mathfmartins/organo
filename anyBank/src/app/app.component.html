@@ -3,5 +3,5 @@
     <app-banner [saldo]="saldo()" />
     <app-form-nova-transacao (transacaoCriada)="processaTransacao($event)" />
   </div>
-  <app-extrato class="extrato" />
+  <app-extrato [transacoes]="transacoes()" class="extrato" />
 </div>
