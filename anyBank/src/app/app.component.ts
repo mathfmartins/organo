@@ -25,6 +25,8 @@ const operacoesTransacao: Record<
   styleUrl: './app.component.css',
 })
 export class AppComponent {
+  title = 'anyBank';
+
   transacoes = signal<Transacao[]>([]);
 
   saldo = computed(() => {
@@ -37,7 +39,5 @@ export class AppComponent {
 
   processaTransacao(transacao: Transacao) {
     this.transacoes.update((listaAtual) => [transacao, ...listaAtual]);
-    console.log(this.transacoes());
   }
-  title = 'anyBank';
 }
